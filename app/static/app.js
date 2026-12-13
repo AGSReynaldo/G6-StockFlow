@@ -130,9 +130,9 @@ $$('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>openView(btn.datase
 $$('[data-go]').forEach(btn=>btn.addEventListener('click',()=>openView(btn.dataset.go)));
 $('#product-search').addEventListener('input',renderProducts);
 $('#login-form').addEventListener('submit',async e=>{
-  e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget));
+  e.preventDefault();const f=e.currentTarget,values=Object.fromEntries(new FormData(f));
   const ok=await perform('/auth/login',values,false);
-  if(ok){e.currentTarget.reset();await start();}
+  if(ok){f.reset();await start();}
 });
 $('#logout').addEventListener('click',async()=>{if(await perform('/auth/logout',null,false)){state.user=null;state.csrf=null;state.view='dashboard';await start();}});
 $('#show-add-product').addEventListener('click',()=>{$('#product-form-panel').hidden=false;$('#adjust-panel').hidden=true;});
@@ -144,18 +144,18 @@ $('#product-form').addEventListener('submit',async e=>{
   if(done){f.reset();$('#product-form-panel').hidden=true;}
 });
 $('#adjust-form').addEventListener('submit',async e=>{
-  e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget));
+  e.preventDefault();const f=e.currentTarget,values=Object.fromEntries(new FormData(f));
   const done=await perform(`/products/${Number(values.product_id)}/adjustments`,{delta:Number(values.delta),reason:values.reason});
-  if(done){e.currentTarget.reset();$('#adjust-panel').hidden=true;}
+  if(done){f.reset();$('#adjust-panel').hidden=true;}
 });
 $('#show-add-order').addEventListener('click',()=>{$('#order-form-panel').hidden=false;$('#order-lines').innerHTML='';addOrderLine();});
 $('#add-order-line').addEventListener('click',addOrderLine);
 $('#cancel-order').addEventListener('click',()=>$('#order-form-panel').hidden=true);
 $('#order-form').addEventListener('submit',async e=>{
-  e.preventDefault();const lines=$$('.order-line').map(div=>({product_id:Number(div.querySelector('[name="product_id"]').value),quantity:Number(div.querySelector('[name="quantity"]').value)}));
+  e.preventDefault();const f=e.currentTarget,lines=$$('.order-line').map(div=>({product_id:Number(div.querySelector('[name="product_id"]').value),quantity:Number(div.querySelector('[name="quantity"]').value)}));
   if(!lines.length){notify('Agregá un producto al pedido.',true);return;}
   const done=await perform('/orders',{items:lines});
-  if(done){e.currentTarget.reset();$('#order-form-panel').hidden=true;$('#order-lines').innerHTML='';}
+  if(done){f.reset();$('#order-form-panel').hidden=true;$('#order-lines').innerHTML='';}
 });
 $('#user-form').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.currentTarget;
