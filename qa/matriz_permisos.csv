@@ -1,0 +1,9 @@
+﻿Función,Administrador,Bodega,Ventas,Historia
+Consultar productos,Sí,Sí,Sí,HU-04
+Crear productos,Sí,Sí,No,HU-02
+Ajustar inventario,Sí,Sí,No,HU-03
+Consultar pedidos,Sí,Sí,Sí,HU-09
+Crear y confirmar pedidos,Sí,No,Sí,HU-05/HU-06
+Entregar y cancelar,Sí,Sí,No,HU-07/HU-08
+Consultar movimientos auditados,Sí,No,No,HU-10
+Administrar usuarios,Sí,No,No,HU-01

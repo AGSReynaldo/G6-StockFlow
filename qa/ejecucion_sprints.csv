@@ -1,0 +1,9 @@
+﻿Sprint,Semana inicial,Semana final,Objetivo (plan),Historias previstas (plan),Pruebas previstas,Review (fecha real),Historias terminadas reales,Historias arrastradas,Defectos reales,Desviación real,Acción de mejora,Evidencia
+S1,1,2,"Propuesta, acta, EDT, backlog y arquitectura",HU-01 (criterios),Revisión documental,,,,,,,
+S2,3,4,"Validación de requisitos, permisos y diseño","HU-01, HU-02","Lista de chequeo, escenarios",,,,,,,
+S3,5,6,Catálogo e inventario,"HU-02, HU-03, HU-04",Pruebas de unidades y SQL,,,,,,,
+S4,7,8,Creación de pedidos,"HU-05, HU-09",Integración y API,,,,,,,
+S5,9,10,"Confirmación, entrega y cancelación","HU-06, HU-07, HU-08",Concurrencia y transacciones,,,,,,,
+S6,11,12,Auditoría y pruebas integradas,HU-10,"Regresión, humo, permisos",,,,,,,
+S7,13,14,Validación y pruebas cruzadas,HU-01 a HU-10,"Aceptación, pruebas cruzadas, defectos",,,,,,,
+Cierre,15,15,"Correcciones, CI/CD, informe y entrega",HU-01 a HU-10,Repruebas y aceptación,,,,,,,

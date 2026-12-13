@@ -1,0 +1,11 @@
+﻿ID,Historia / necesidad,Prioridad,Estimación (puntos propuestos),Dependencias,Estado por verificar,Responsable por confirmar,Criterios de aceptación
+HU-01,Administrar usuarios y roles,Alta,5,Ninguna,Por verificar,Por asignar,"3 escenarios: Acceso autorizado, Acceso alternativo, Acceso rechazado"
+HU-02,Registrar productos con SKU único,Alta,3,HU-01,Por verificar,Por asignar,"3 escenarios: Registro exitoso, Normalización, Código duplicado"
+HU-03,Registrar entradas y ajustes de inventario,Alta,5,HU-02,Por verificar,Por asignar,"3 escenarios: Entrada válida, Ajuste por merma, Stock negativo"
+HU-04,Consultar existencias,Alta,2,HU-02,Por verificar,Por asignar,"3 escenarios: Consulta correcta, Consulta por código, Consulta protegida"
+HU-05,Crear pedido con líneas,Alta,5,HU-02,Por verificar,Por asignar,"3 escenarios: Pedido creado, Líneas repetidas, Cantidad incorrecta"
+HU-06,Confirmar pedido y descontar inventario,Alta,8,"HU-03, HU-05",Por verificar,Por asignar,"3 escenarios: Confirmación válida, Confirmación paralela, Confirmación insuficiente"
+HU-07,Marcar pedido confirmado como entregado,Alta,3,HU-06,Por verificar,Por asignar,"3 escenarios: Entrega válida, Consulta posterior, Entrega inválida"
+HU-08,Cancelar y restaurar existencias cuando corresponda,Alta,5,HU-06,Por verificar,Por asignar,"3 escenarios: Cancelación confirmada, Cancelación pendiente, Cancelación repetida"
+HU-09,Consultar estado de pedidos,Media,2,HU-05,Por verificar,Por asignar,"3 escenarios: Listado de pedidos, Cambio reflejado, Sin sesión"
+HU-10,Consultar historial de movimientos,Media,3,HU-03,Por verificar,Por asignar,"3 escenarios: Movimientos completos, Orden de movimientos, Auditoría denegada"
