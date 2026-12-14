@@ -1,0 +1,14 @@
+﻿Criterio,Peso,Evidencia principal,Pendiente real
+"Problema, objetivos y alcance",5%,Informe final secciones 2 a 4; primer entregable,Aprobación / versión final del alcance
+"Calendario, Sprints y seguimiento",8%,qa/ejecucion_sprints.csv; informe sección 5,Resultados reales y métricas por sprint
+Daily Scrum y Sprint Review,5%,qa/registro_ceremonias.md,Enlaces a videos ya grabados y actas
+"Backlog, requisitos y refinamiento",9%,qa/backlog_refinado.csv; qa/revision_requisitos.md,Historial real antes/después y aprobación
+Criterios de aceptación y escenarios,7%,qa/criterios_aceptacion.md; qa/casos_prueba.csv,Revisión de escenarios por el equipo
+Estándares y métricas,8%,qa/estandares.md; qa/metricas.csv,Valores reales por versión
+Plan y ejecución de pruebas,13%,qa/plan_pruebas.md; tests/; scripts/run_qa.py,Ejecutar pytest y casos manuales; capturas
+Defectos y causa raíz,9%,qa/defectos.csv; qa/causa_raiz.md,"Registrar hallazgos reales, PR y repruebas"
+Pruebas cruzadas entre equipos,9%,qa/pruebas_cruzadas.md,Informe del equipo asignado y cierre de hallazgos
+Validación y trazabilidad,8%,qa/trazabilidad.csv; informe secciones 13 y 14,Resultados reales y aceptación
+Automatización y CI/CD,7%,.github/workflows/tests.yml,Ejecución remota CI y enlace del workflow
+Documentación y evidencias,6%,"Informe, guía, plantillas QA y README","Integrar capturas, enlaces y resultados"
+"Presentación, herramienta visual y defensa",6%,Guía de demostración y aplicación funcionando,"Presentación a cargo del equipo, fuera de alcance de este paquete"

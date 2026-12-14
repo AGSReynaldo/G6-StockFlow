@@ -1,0 +1,9 @@
+﻿Métrica,Tipo,Objetivo,Fórmula,Fuente,Frecuencia,Responsable propuesto,Umbral esperado,Valor real,Interpretación
+Cobertura de historias con 3 escenarios,Proceso,Verificabilidad de requisitos,Historias con >=3 escenarios / total historias * 100,backlog_refinado.csv y casos_prueba.csv,Cada refinamiento,Product Owner y QA,100%,,
+Tasa de ejecución de pruebas,Proceso,Seguimiento de pruebas,Casos ejecutados / casos planificados * 100,casos_prueba.csv,Cada Sprint,QA,100% al cierre,,
+Aprobación de pruebas críticas,Producto,Evitar fallos críticos,Casos críticos aprobados / casos críticos ejecutados * 100,casos_prueba.csv,Cada Sprint,QA,100% al cierre,,
+Defectos críticos abiertos,Producto,Control de riesgos,Conteo severidad Crítica y estado no Cerrado,defectos.csv,Diario en validación,QA,0 al cierre,,
+Densidad de defectos,Producto,Analizar defectos detectados,Defectos registrados / módulos verificados,defectos.csv,Cada Sprint,QA,Analizar tendencia sin umbral prefijado,,
+Cumplimiento de sprint,Proceso,Medir compromiso,Historias terminadas / historias comprometidas * 100,ejecucion_sprints.csv,Cada review,Scrum Master,Registrar y justificar desviaciones,,
+Cobertura automatizada de código,Producto,Identificar zonas sin probar,Líneas cubiertas / líneas medibles * 100,coverage.xml generado por pytest-cov,Cada PR,QA y desarrollo,"Meta inicial >=80%, no equivale a calidad total",,
+Tasa de reapertura,Proceso,Evaluar correcciones,Defectos reabiertos / defectos cerrados * 100,defectos.csv,Cada Sprint,QA,Registrar e investigar tendencias,,

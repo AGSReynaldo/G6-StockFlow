@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="StockFlow, gestión interna de productos, inventario y pedidos.">
+  <title>StockFlow | Nativa Market S.A.</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <script defer src="{{ url_for('static',filename='app.js') }}"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <main id="login-view" class="login-layout" hidden>
+    <section class="login-intro">
+      <span class="eyebrow">NATIVA MARKET S.A. · SISTEMA INTERNO</span>
+      <div class="brand-large"><span class="brand-mark">S<span class="brand-mark-dot">.</span></span> StockFlow</div>
+      <h1>Tu inventario.<br><span>Todo bajo control.</span></h1>
+      <p>Un solo lugar para gestionar productos, entradas, existencias y pedidos con trazabilidad de cada movimiento.</p>
+      <div class="login-deco"><span>01 · Catálogo</span><span>02 · Inventario</span><span>03 · Pedidos</span></div>
+    </section>
+    <section class="login-panel">
+      <form id="login-form" class="login-card">
+        <span class="icon-box">↗</span>
+        <h2>Bienvenido a StockFlow</h2>
+        <p>Ingresá con tus credenciales para acceder al panel interno.</p>
+        <label for="username">Usuario</label>
+        <input id="username" name="username" autocomplete="username" required placeholder="Tu usuario">
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña">
+        <button type="submit" class="btn btn-primary full">Ingresar al sistema <span aria-hidden="true">→</span></button>
+        <small>Acceso exclusivo para personal autorizado.</small>
+      </form>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand"><span class="brand-mark">S<span class="brand-mark-dot">.</span></span><div><strong>StockFlow</strong><small>GESTIÓN INTERNA</small></div></div>
+      <span class="sidebar-label">MENÚ PRINCIPAL</span>
+      <nav id="nav" aria-label="Navegación principal">
+        <button class="nav-btn active" data-view="dashboard"><span>◫</span> Resumen</button>
+        <button class="nav-btn" data-view="products"><span>▤</span> Productos</button>
+        <button class="nav-btn" data-view="orders"><span>▣</span> Pedidos</button>
+        <button class="nav-btn admin-only" data-view="movements"><span>⇄</span> Movimientos</button>
+        <button class="nav-btn admin-only" data-view="users"><span>♙</span> Usuarios</button>
+      </nav>
+      <div class="sidebar-footer"><div class="avatar">NM</div><div><strong>Nativa Market</strong><span>Una bodega · Una tienda</span></div></div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar"><div class="crumb">OPERACIONES <span>/</span> <strong id="breadcrumb">Resumen</strong></div><div class="user-area"><span class="indicator"></span><div><strong id="whoami"></strong><small id="userrole"></small></div><button id="logout" class="btn btn-ghost">Salir</button></div></header>
+      <main class="content">
+        <section id="dashboard" class="page">
+          <div class="page-heading"><div><span class="eyebrow accent">VISTA GENERAL</span><h1>Panel de operaciones</h1><p>Un vistazo al estado actual de tu inventario y tus pedidos.</p></div><span class="date-chip" id="date-now"></span></div>
+          <div id="summary-cards" class="stat-grid"></div>
+          <div class="split-grid"><section class="panel"><div class="panel-heading"><h2>Últimos pedidos</h2><button class="text-action" data-go="orders">Ver todos →</button></div><div id="recent-orders"></div></section><section class="panel"><div class="panel-heading"><h2>Existencias bajas</h2><span class="subtle">≤ 5 unidades</span></div><div id="low-stock"></div></section></div>
+        </section>
+
+        <section id="products" class="page" hidden>
+          <div class="page-heading"><div><span class="eyebrow accent">CATÁLOGO E INVENTARIO</span><h1>Productos</h1><p>Consultá existencias y registrá los movimientos de bodega.</p></div><button id="show-add-product" class="btn btn-primary inventory-editor">+ Nuevo producto</button></div>
+          <div class="panel"><div class="panel-heading wrap"><h2>Catálogo centralizado</h2><input id="product-search" class="search" type="search" placeholder="Buscar código o nombre..."></div><div id="products-table"></div></div>
+          <div id="product-form-panel" class="panel form-panel inventory-editor" hidden><h2>Registrar nuevo producto</h2><form id="product-form" class="form-grid"><label>Código SKU<input name="sku" required maxlength="40" placeholder="Ej.: CAFE-001"></label><label>Nombre<input name="name" required maxlength="120" placeholder="Nombre del producto"></label><label>Categoría<input name="category" maxlength="80" placeholder="Ej.: Café"></label><label>Precio (CRC)<input name="price" required type="number" min="0" step="0.01" placeholder="0.00"></label><label>Inventario inicial<input name="initial_stock" required type="number" min="0" step="1" value="0"></label><div class="form-actions"><button class="btn btn-primary">Guardar producto</button><button type="button" class="btn btn-ghost" id="cancel-product">Cancelar</button></div></form></div>
+          <div id="adjust-panel" class="panel form-panel inventory-editor" hidden><h2 id="adjust-title">Ajustar existencias</h2><form id="adjust-form" class="form-grid"><input type="hidden" name="product_id"><label>Variación de unidades<input name="delta" type="number" step="1" required placeholder="Ej.: +10 o -2"></label><label>Motivo<input name="reason" maxlength="200" required placeholder="Ej.: Ingreso del proveedor"></label><div class="form-actions"><button class="btn btn-primary">Registrar movimiento</button><button class="btn btn-ghost" id="cancel-adjust" type="button">Cancelar</button></div></form></div>
+        </section>
+
+        <section id="orders" class="page" hidden>
+          <div class="page-heading"><div><span class="eyebrow accent">GESTIÓN DE PEDIDOS</span><h1>Pedidos</h1><p>Creá, confirmá, entregá y cancelá pedidos con control de inventario.</p></div><button id="show-add-order" class="btn btn-primary order-creator">+ Nuevo pedido</button></div>
+          <div id="order-form-panel" class="panel form-panel order-creator" hidden><h2>Crear pedido pendiente</h2><p class="helptext">Agregá uno o varios productos. El inventario se descuenta únicamente cuando se confirma el pedido.</p><form id="order-form"><div id="order-lines" class="order-lines"></div><div class="form-actions"><button id="add-order-line" type="button" class="btn btn-outline">+ Agregar producto</button><button type="submit" class="btn btn-primary">Crear pedido</button><button id="cancel-order" type="button" class="btn btn-ghost">Cancelar</button></div></form></div>
+          <div class="panel"><div class="panel-heading"><h2>Listado de pedidos</h2><span class="subtle">Hasta los 1 500 más recientes</span></div><div id="orders-table"></div></div>
+        </section>
+
+        <section id="movements" class="page" hidden><div class="page-heading"><div><span class="eyebrow accent">AUDITORÍA</span><h1>Historial de movimientos</h1><p>Quién modificó las existencias, cuándo y por qué.</p></div></div><div class="panel"><div class="panel-heading"><h2>Registro de movimientos</h2><span class="subtle">Últimos 500 registros</span></div><div id="movements-table"></div></div></section>
+
+        <section id="users" class="page" hidden><div class="page-heading"><div><span class="eyebrow accent">ADMINISTRACIÓN</span><h1>Usuarios y roles</h1><p>Administrá los accesos de administrador, bodega y ventas.</p></div></div><div class="split-grid"><div class="panel"><div class="panel-heading"><h2>Usuarios registrados</h2></div><div id="users-table"></div></div><div class="panel"><div class="panel-heading"><h2>Nuevo usuario</h2></div><form id="user-form" class="vertical-form"><label>Usuario<input name="username" required placeholder="usuario.nuevo"></label><label>Contraseña<input name="password" type="password" minlength="8" required placeholder="8 caracteres como mínimo"></label><label>Rol<select name="role"><option value="ventas">Ventas</option><option value="bodega">Bodega</option><option value="administrador">Administrador</option></select></label><button type="submit" class="btn btn-primary">Crear usuario</button></form></div></div></section>
+      </main>
+      <footer class="footer">StockFlow · Sistema de Gestión de Inventario y Pedidos <span>ULACIT · Proyecto académico</span></footer>
+    </div>
+  </div>
+</body>
+</html>
